@@ -10,6 +10,7 @@ packages_arch=(
   cachyos-emerald-kde-theme-git
   qogir-icon-theme
   kitty
+  ksshaskpass
   blueman
   brightnessctl
   slurp
@@ -57,6 +58,10 @@ sudo usermod -aG input $USER
 
 # Screenshot dir
 ensure_directories "$HOME/Pictures/screenshots/"
+
+# Graphical SSH prompts (FIDO key touch, passphrases) via ksshaskpass
+ensure_directories "$HOME/.config/environment.d"
+create_symlink "$SCRIPT_DIR/config/kde/environment.d/ssh-askpass.conf" "$HOME/.config/environment.d/ssh-askpass.conf"
 
 # SDDM
 sudo git clone -b master --depth 1 https://github.com/keyitdev/sddm-astronaut-theme.git /usr/share/sddm/themes/sddm-astronaut-theme
